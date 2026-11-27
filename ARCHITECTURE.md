@@ -1,8 +1,8 @@
-# Architecture Design & Decision Records: AirAware
+# Architecture Design & Decision Records: AetherAir
 
 ## 1. System Architecture & Data Flow
 
-AirAware implements a strictly layered, unidirectionally decoupled architecture separating UI components, custom hooks, validated server-side API routes, secure external clients, and pure mathematical domain engines.
+AetherAir implements a strictly layered, unidirectionally decoupled architecture separating UI components, custom hooks, validated server-side API routes, secure external clients, and pure mathematical domain engines.
 
 ### End-to-End Data Flow
 

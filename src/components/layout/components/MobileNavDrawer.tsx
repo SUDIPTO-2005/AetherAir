@@ -54,12 +54,12 @@ export function MobileNavDrawer({ isOpen, pathname, tabs, onClose }: MobileNavDr
                   className={clsx(
                     "flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium min-h-[44px]",
                     isActive
-                      ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold"
+                      ? "bg-purple-50 text-purple-800 dark:bg-purple-950 dark:text-purple-300 font-bold"
                       : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                   )}
                   aria-current={isActive ? "page" : undefined}
                 >
-                  <Icon className="w-5 h-5 text-emerald-600" aria-hidden="true" />
+                  <Icon className="w-5 h-5 text-purple-600" aria-hidden="true" />
                   <span>{tab.label}</span>
                 </Link>
               );
@@ -68,7 +68,7 @@ export function MobileNavDrawer({ isOpen, pathname, tabs, onClose }: MobileNavDr
         </div>
 
         <div className="pt-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500">
-          AirAware Urban Assistant
+          AetherAir Urban Assistant
         </div>
       </div>
     </div>

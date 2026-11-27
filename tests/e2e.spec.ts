@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("AirAware End-to-End Suite (8 Core Flows + Accessibility)", () => {
+test.describe("AetherAir End-to-End Suite (8 Core Flows + Accessibility)", () => {
   test.beforeEach(async ({ page }) => {
     // Seed initial local storage state
     await page.addInitScript(() => {
@@ -13,7 +13,7 @@ test.describe("AirAware End-to-End Suite (8 Core Flows + Accessibility)", () => 
     page,
   }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle(/AirAware/i);
+    await expect(page).toHaveTitle(/AetherAir/i);
 
     // Hero section checks
     const heroHeading = page.locator("h1");
@@ -106,10 +106,10 @@ test.describe("AirAware End-to-End Suite (8 Core Flows + Accessibility)", () => 
   });
 
   // FLOW 6: Open AI advisor and ask question
-  test("Flow 6: Ask AirAware AI assistant and receive grounded answer", async ({ page }) => {
+  test("Flow 6: Ask AetherAir AI assistant and receive grounded answer", async ({ page }) => {
     await page.goto("/advisor");
     await expect(
-      page.getByRole("heading", { level: 1, name: /AirAware AI Assistant/i })
+      page.getByRole("heading", { level: 1, name: /AetherAir AI Assistant/i })
     ).toBeVisible();
 
     // Click suggested prompt

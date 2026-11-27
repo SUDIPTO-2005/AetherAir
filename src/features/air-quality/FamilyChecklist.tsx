@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Card } from "@/components/ui/Card";
-import { CheckSquare, Square, HeartHandshake } from "lucide-react";
+import { CheckSquare, Square, HeartHandshake, Baby, UserCheck, Home } from "lucide-react";
 import { clsx } from "clsx";
 
 interface ChecklistItem {
@@ -62,19 +62,41 @@ export function FamilyChecklist() {
 
   const completedCount = Object.values(completed).filter(Boolean).length;
 
+  const getTargetIcon = (target: ChecklistItem["target"]) => {
+    switch (target) {
+      case "children":
+        return <Baby className="w-3.5 h-3.5 text-amber-600" />;
+      case "elderly":
+        return <UserCheck className="w-3.5 h-3.5 text-purple-600" />;
+      case "household":
+        return <Home className="w-3.5 h-3.5 text-teal-600" />;
+    }
+  };
+
+  const getTargetBadgeStyle = (target: ChecklistItem["target"]) => {
+    switch (target) {
+      case "children":
+        return "bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/20";
+      case "elderly":
+        return "bg-purple-500/10 text-purple-800 dark:text-purple-300 border-purple-500/20";
+      case "household":
+        return "bg-teal-500/10 text-teal-800 dark:text-teal-300 border-teal-500/20";
+    }
+  };
+
   return (
-    <Card>
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
+    <Card className="border-slate-200/80">
+      <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-5">
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
-            <HeartHandshake className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 flex items-center gap-2">
+            <HeartHandshake className="w-4 h-4 text-purple-600" aria-hidden="true" />
             <span>Family Protection Checklist</span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
             Safeguards for children, elderly parents, and sensitive individuals
           </p>
         </div>
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+        <span className="text-xs font-bold px-3 py-1 rounded-full bg-purple-500/15 text-purple-800 dark:text-purple-300 border border-purple-500/25">
           {completedCount} / {DEFAULT_FAMILY_CHECKLIST.length} completed
         </span>
       </div>
@@ -88,37 +110,46 @@ export function FamilyChecklist() {
               type="button"
               onClick={() => toggleItem(item.id)}
               className={clsx(
-                "w-full text-left p-3 rounded-xl border transition-colors flex items-start gap-3 min-h-[44px]",
+                "w-full text-left p-3.5 rounded-2xl border transition-all duration-200 flex items-start gap-3.5 min-h-[44px] group",
                 isDone
-                  ? "bg-emerald-50/50 border-emerald-200 dark:bg-emerald-950/20 dark:border-emerald-800"
-                  : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300"
+                  ? "bg-purple-500/5 border-purple-500/30 dark:bg-purple-950/20 dark:border-purple-800/40"
+                  : "bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-2xs"
               )}
               aria-pressed={isDone}
             >
-              {isDone ? (
-                <CheckSquare
-                  className="w-5 h-5 text-emerald-600 mt-0.5 shrink-0"
-                  aria-hidden="true"
-                />
-              ) : (
-                <Square className="w-5 h-5 text-slate-300 mt-0.5 shrink-0" aria-hidden="true" />
-              )}
+              <div className="mt-0.5 shrink-0">
+                {isDone ? (
+                  <CheckSquare className="w-5 h-5 text-purple-600 fill-purple-100 dark:fill-purple-950" />
+                ) : (
+                  <Square className="w-5 h-5 text-slate-300 group-hover:text-slate-400" />
+                )}
+              </div>
 
-              <div className="space-y-0.5">
+              <div className="flex-1 space-y-1">
                 <div className="flex items-center gap-2">
                   <span
                     className={clsx(
-                      "text-xs font-semibold",
-                      isDone ? "line-through text-slate-500" : "text-slate-900 dark:text-white"
+                      "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border flex items-center gap-1",
+                      getTargetBadgeStyle(item.target)
+                    )}
+                  >
+                    {getTargetIcon(item.target)}
+                    <span>{item.target}</span>
+                  </span>
+                  <span
+                    className={clsx(
+                      "text-xs font-bold leading-snug transition-colors",
+                      isDone
+                        ? "line-through text-slate-400 dark:text-slate-500"
+                        : "text-slate-900 dark:text-white"
                     )}
                   >
                     {item.title}
                   </span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 uppercase font-bold">
-                    {item.target}
-                  </span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">{item.description}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  {item.description}
+                </p>
               </div>
             </button>
           );

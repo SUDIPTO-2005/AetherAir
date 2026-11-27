@@ -1,6 +1,6 @@
-# Accessibility Conformance Document: AirAware (WCAG 2.2 AA)
+# Accessibility Conformance Document: AetherAir (WCAG 2.2 AA)
 
-AirAware is engineered in strict accordance with the W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA standards.
+AetherAir is engineered in strict accordance with the W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA standards.
 
 ## 1. Conformance Matrix
 
@@ -12,7 +12,7 @@ AirAware is engineered in strict accordance with the W3C Web Content Accessibili
 | **1.4.3 Contrast (Minimum)**     | Level AA | Normal text contrast ≥ 4.5:1, large text ≥ 3:1. High-contrast theme achieves ≥ 7:1 contrast.                                                                                      | Checked with axe color contrast rule |
 | **2.1.1 Keyboard Accessible**    | Level A  | Every action, modal dialog, and dropdown is fully navigable via `Tab`, `Enter`, `Space`, and `Escape`.                                                                            | Component tests with `userEvent`     |
 | **2.4.1 Bypass Blocks**          | Level A  | `.skip-to-content` link located at top of DOM allowing instant focus jump to `#main-content`.                                                                                     | Keyboard tab test                    |
-| **2.4.7 Focus Visible**          | Level AA | Prominent emerald focus ring (`outline: 2px solid var(--focus-ring); outline-offset: 2px`) on all interactive controls.                                                           | Visual inspection                    |
+| **2.4.7 Focus Visible**          | Level AA | Prominent purple focus ring (`outline: 2px solid var(--focus-ring); outline-offset: 2px`) on all interactive controls.                                                            | Visual inspection                    |
 | **2.5.8 Target Size (Minimum)**  | Level AA | All interactive buttons and mobile navigation touch targets are minimum 44×44px (`min-h-[44px]`).                                                                                 | CSS specification audit              |
 | **3.3.1 Error Identification**   | Level A  | Form validation and location search errors feature `role="alert"` and clear instructional guidance.                                                                               | React Testing Library                |
 | **4.1.3 Status Messages**        | Level AA | AI chat streaming and live data refreshes use `aria-live="polite"` to alert screen reader users without interruption.                                                             | VoiceOver audit                      |

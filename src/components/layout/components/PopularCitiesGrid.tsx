@@ -1,4 +1,5 @@
 import { LocationInfo } from "@/lib/types";
+import { MapPin } from "lucide-react";
 
 export const POPULAR_CITIES: LocationInfo[] = [
   { name: "New Delhi", country: "India", latitude: 28.61, longitude: 77.21 },
@@ -14,23 +15,29 @@ interface PopularCitiesGridProps {
 }
 
 /**
- * Grid of quick-select metropolitan hubs.
+ * Grid of quick-select metropolitan hubs with modern pill styling.
  */
 export function PopularCitiesGrid({ onSelectCity }: PopularCitiesGridProps) {
   return (
-    <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-      <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
-        Popular Monitored Cities
+    <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+        Popular Global Metropolises
       </span>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
         {POPULAR_CITIES.map((city, i) => (
           <button
             key={i}
             type="button"
             onClick={() => onSelectCity(city)}
-            className="p-2 text-left text-xs rounded-lg border border-slate-200 dark:border-slate-800 hover:border-emerald-500 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 text-slate-700 dark:text-slate-300 font-medium transition-colors"
+            className="group p-2.5 text-left rounded-xl border border-slate-200/80 dark:border-slate-800 hover:border-purple-500/80 hover:bg-purple-500/5 dark:hover:bg-purple-950/20 text-slate-700 dark:text-slate-300 font-medium transition-all flex items-center justify-between"
           >
-            {city.name}
+            <div>
+              <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-purple-600 transition-colors">
+                {city.name}
+              </div>
+              <div className="text-[10px] text-slate-500">{city.country}</div>
+            </div>
+            <MapPin className="w-3.5 h-3.5 text-slate-400 group-hover:text-purple-600 transition-colors shrink-0" />
           </button>
         ))}
       </div>

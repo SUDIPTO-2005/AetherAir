@@ -18,11 +18,11 @@ interface ComparisonCardProps {
 function getDifficultyBadge(d: SustainableAlternativeComparison["difficulty"]) {
   switch (d) {
     case "easy":
-      return "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300";
+      return "bg-purple-500/10 text-purple-800 dark:text-purple-300 border-purple-500/25";
     case "medium":
-      return "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300";
+      return "bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/25";
     case "hard":
-      return "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300";
+      return "bg-rose-500/10 text-rose-800 dark:text-rose-300 border-rose-500/25";
   }
 }
 
@@ -34,20 +34,20 @@ export function ComparisonCard({ item, onAddAction, isAdded }: ComparisonCardPro
   const [showFormula, setShowFormula] = useState(false);
 
   return (
-    <Card className="flex flex-col justify-between space-y-4 hover:border-emerald-300 transition-colors">
-      <div className="space-y-3">
+    <Card className="flex flex-col justify-between space-y-4 hover:border-purple-500/60 hover:shadow-lg transition-all duration-300 border-slate-200/80">
+      <div className="space-y-3.5">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex items-center gap-2 mb-1.5">
               <span
                 className={clsx(
-                  "text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded",
+                  "text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full border",
                   getDifficultyBadge(item.difficulty)
                 )}
               >
                 {item.difficulty} Effort
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                 {item.costImpact.replace("_", " ")}
               </span>
             </div>
@@ -57,20 +57,22 @@ export function ComparisonCard({ item, onAddAction, isAdded }: ComparisonCardPro
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-          <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div className="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60 space-y-1">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
               Current Practice
             </span>
-            <span className="text-slate-700 dark:text-slate-300">{item.baselineChoice}</span>
+            <span className="text-slate-700 dark:text-slate-300 font-medium leading-relaxed block">
+              {item.baselineChoice}
+            </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900/60">
-            <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider block mb-1 flex items-center gap-1">
-              <Leaf className="w-3 h-3 text-emerald-600" aria-hidden="true" />
+          <div className="p-3.5 rounded-2xl bg-purple-500/5 dark:bg-purple-950/30 border border-purple-500/20 space-y-1">
+            <span className="text-[10px] font-bold text-purple-800 dark:text-purple-300 uppercase tracking-wider block flex items-center gap-1">
+              <Leaf className="w-3 h-3 text-purple-600" aria-hidden="true" />
               <span>Cleaner Alternative</span>
             </span>
-            <span className="text-emerald-900 dark:text-emerald-100 font-medium">
+            <span className="text-purple-900 dark:text-purple-100 font-semibold leading-relaxed block">
               {item.sustainableChoice}
             </span>
           </div>
@@ -98,16 +100,16 @@ export function ComparisonCard({ item, onAddAction, isAdded }: ComparisonCardPro
           size="sm"
           onClick={() => onAddAction(item)}
           disabled={isAdded}
-          className="w-full text-xs"
+          className="w-full text-xs font-bold gap-1.5"
         >
           {isAdded ? (
             <>
-              <Check className="w-3.5 h-3.5 mr-1 text-emerald-600" />
+              <Check className="w-3.5 h-3.5 text-purple-600" />
               <span>Added to Today&apos;s Plan</span>
             </>
           ) : (
             <>
-              <Plus className="w-3.5 h-3.5 mr-1" />
+              <Plus className="w-3.5 h-3.5" />
               <span>Adopt Alternative Routine</span>
             </>
           )}

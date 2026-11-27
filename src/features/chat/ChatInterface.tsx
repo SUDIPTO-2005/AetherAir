@@ -22,14 +22,14 @@ const SUGGESTED_PROMPTS = [
 ];
 
 /**
- * AirAware conversational AI assistant component with ground truth ambient air quality context.
+ * AetherAir conversational AI assistant component with ground truth ambient air quality context.
  */
 export function ChatInterface({ airQuality, profile }: ChatInterfaceProps) {
   const { messages, input, setInput, isLoading, messagesEndRef, handleSend, handleClear } =
     useChatSession({ airQuality, profile });
 
   return (
-    <Card className="flex flex-col h-[650px] p-0 overflow-hidden border shadow-md">
+    <Card className="flex flex-col h-[680px] p-0 overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-xl rounded-3xl">
       <ChatHeader airQuality={airQuality} onClear={handleClear} />
       <ChatPromptPills prompts={SUGGESTED_PROMPTS} onSelectPrompt={handleSend} />
       <ChatMessageList messages={messages} isLoading={isLoading} messagesEndRef={messagesEndRef} />

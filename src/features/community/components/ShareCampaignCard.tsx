@@ -12,10 +12,10 @@ interface ShareCampaignCardProps {
  */
 export function ShareCampaignCard({ copied, onShare }: ShareCampaignCardProps) {
   return (
-    <Card className="lg:col-span-5 flex flex-col justify-between space-y-4 bg-gradient-to-br from-emerald-50/40 to-teal-50/40 dark:from-emerald-950/20 dark:to-slate-900 border-emerald-200 dark:border-emerald-800">
+    <Card className="lg:col-span-5 flex flex-col justify-between space-y-4 bg-gradient-to-br from-purple-50/40 to-teal-50/40 dark:from-purple-950/20 dark:to-slate-900 border-purple-200 dark:border-purple-800">
       <div className="space-y-3">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase text-emerald-800 dark:text-emerald-300">
-          <Sparkles className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+        <div className="flex items-center gap-2 text-xs font-bold uppercase text-purple-800 dark:text-purple-300">
+          <Sparkles className="w-4 h-4 text-purple-600" aria-hidden="true" />
           <span>Neighborhood Awareness</span>
         </div>
         <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -31,11 +31,11 @@ export function ShareCampaignCard({ copied, onShare }: ShareCampaignCardProps) {
         variant="outline"
         size="sm"
         onClick={onShare}
-        className="w-full flex items-center justify-center gap-2 border-emerald-400 text-emerald-800 dark:text-emerald-300 bg-white dark:bg-slate-800 text-xs"
+        className="w-full flex items-center justify-center gap-2 border-purple-400 text-purple-800 dark:text-purple-300 bg-white dark:bg-slate-800 text-xs"
       >
         {copied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-emerald-600" />
+            <Check className="w-3.5 h-3.5 text-purple-600" />
             <span>Link Copied!</span>
           </>
         ) : (

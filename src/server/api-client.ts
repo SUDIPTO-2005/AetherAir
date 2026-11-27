@@ -86,7 +86,7 @@ async function fetchWithTimeout<T>(
     method: "GET",
     headers: {
       Accept: "application/json",
-      "User-Agent": "AirAware-UrbanAssistant/1.0",
+      "User-Agent": "AetherAir-UrbanAssistant/1.0",
     },
     next: { revalidate: revalidateSecs },
     signal,

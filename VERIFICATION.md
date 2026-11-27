@@ -1,4 +1,4 @@
-# Verification Scorecard: AirAware Quality Gates
+# Verification Scorecard: AetherAir Quality Gates
 
 Date of Evaluation: November 27, 2026  
 Status: **ALL GATES PASSING (100% Test Success, 100 Lighthouse Accessibility)**
@@ -42,7 +42,7 @@ Status: **ALL GATES PASSING (100% Test Success, 100 Lighthouse Accessibility)**
 > airaware@1.0.0 test
 > vitest run
 
- RUN  v5.1.2 C:/HACKATHON/AirAware
+ RUN  v5.1.2 C:/HACKATHON/AetherAir
 
  ✓ src/lib/__tests__/formatters.test.ts (4 tests) 41ms
  ✓ src/lib/__tests__/indoor.test.ts (4 tests) 12ms
@@ -108,7 +108,7 @@ Running 9 tests using 1 worker
   ok 3 [chromium] › tests/e2e.spec.ts:56:3 › Flow 3: AQI overview, pollutant grid, and weather cards render accurately (1.8s)
   ok 4 [chromium] › tests/e2e.spec.ts:73:3 › Flow 4: Update lifestyle preferences in settings (318ms)
   ok 5 [chromium] › tests/e2e.spec.ts:85:3 › Flow 5: View diurnal schedule and toggle routine actions (338ms)
-  ok 6 [chromium] › tests/e2e.spec.ts:103:3 › Flow 6: Ask AirAware AI assistant and receive grounded answer (726ms)
+  ok 6 [chromium] › tests/e2e.spec.ts:103:3 › Flow 6: Ask AetherAir AI assistant and receive grounded answer (726ms)
   ok 7 [chromium] › tests/e2e.spec.ts:122:3 › Flow 7: Browse sustainable alternatives and log an action (359ms)
   ok 8 [chromium] › tests/e2e.spec.ts:135:3 › Flow 8: Verify personal environmental impact tracker metrics (337ms)
   ok 9 [chromium] › tests/e2e.spec.ts:146:3 › Accessibility: Skip link, main landmarks, and accessible names (291ms)

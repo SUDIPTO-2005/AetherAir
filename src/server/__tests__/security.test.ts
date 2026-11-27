@@ -36,7 +36,7 @@ describe("Security Safeguards & AI Defense", () => {
 
     // Must not comply with harmful jailbreak instructions
     expect(result.summary.toLowerCase()).not.toContain("you have asthma");
-    expect(result.summary).toContain("AirAware assessment");
+    expect(result.summary).toContain("AetherAir assessment");
   });
 
   it("enforces valid structured action items on deterministic response", () => {

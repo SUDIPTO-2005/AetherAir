@@ -195,7 +195,7 @@ export function saveTrackedActions(items: TrackedActionItem[]): void {
 }
 
 /**
- * Removes all AirAware keys from localStorage for privacy reset.
+ * Removes all AetherAir keys from localStorage for privacy reset.
  */
 export function clearAllSavedData(): void {
   if (typeof window === "undefined") return;

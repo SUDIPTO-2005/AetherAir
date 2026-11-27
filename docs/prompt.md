@@ -16,7 +16,7 @@ This must be a fully functional application, not merely a UI prototype, landing 
 
 Create a modern AI-powered environmental health platform called:
 
-**AirAware: Breathe Smarter, Live Safer**
+**AetherAir: Breathe Smarter, Live Safer**
 
 Tagline: "Your personal guide to cleaner air, healthier routines, and smarter daily decisions."
 
@@ -64,7 +64,7 @@ Create a premium, modern environmental-tech dashboard.
 
 ### Visual identity
 
-- Deep forest green, emerald, soft mint
+- Deep forest green, purple, soft mint
 - Off-white backgrounds
 - Slate gray text
 - Dark navy accents
@@ -99,14 +99,14 @@ The application should look like a premium climate-tech startup product.
 
 ## A. Landing Page
 
-- AirAware logo and navigation
+- AetherAir logo and navigation
 - Hero section with an atmospheric illustration of a city transitioning from polluted air to cleaner air
 - Headline: "Know Your Air. Protect Your Family."
 - Supporting text explaining the product
 - CTA: "Check My Air"
 - CTA: "Explore AI Assistant"
 - Live AQI preview section
-- How AirAware works
+- How AetherAir works
 - Features section
 - Environmental impact section
 - Family protection section
@@ -226,7 +226,7 @@ All recommendations must be grounded in available data.
 
 # 7. AI CHAT ASSISTANT
 
-Create a functional conversational interface named **AirAware AI**.
+Create a functional conversational interface named **AetherAir AI**.
 
 Example questions:
 
@@ -376,7 +376,7 @@ Create accessibility settings: larger text, high contrast, reduced motion. Follo
 
 The app must not provide medical diagnosis. Add this disclaimer:
 
-"AirAware provides environmental information and general wellness guidance. It is not a medical device and does not replace professional medical advice. Follow local public-health guidance."
+"AetherAir provides environmental information and general wellness guidance. It is not a medical device and does not replace professional medical advice. Follow local public-health guidance."
 
 ---
 
@@ -581,4 +581,4 @@ The final product must be polished enough for a hackathon submission and must cl
 - **ACCESSIBILITY:** WCAG principles, keyboard support, screen reader support, contrast, responsive accessible UI.
 - **PROBLEM STATEMENT ALIGNMENT:** real location-aware air-quality data, personalized GenAI recommendations, daily routines, indoor air-quality guidance, sustainable alternatives, and transparent environmental impact.
 
-Build AirAware as a genuinely useful, polished, complete application. Start building now.
+Build AetherAir as a genuinely useful, polished, complete application. Start building now.

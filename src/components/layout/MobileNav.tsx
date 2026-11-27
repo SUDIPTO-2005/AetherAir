@@ -35,7 +35,7 @@ const SECONDARY_TABS = [
 ];
 
 /**
- * Mobile-responsive bottom navigation bar with responsive drawer sheet.
+ * Mobile-responsive bottom navigation bar with frosted glass aesthetic and drawer sheet.
  */
 export function MobileNav() {
   const pathname = usePathname();
@@ -44,10 +44,10 @@ export function MobileNav() {
   return (
     <>
       <nav
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800 shadow-glass"
         aria-label="Mobile Navigation Bar"
       >
-        <div className="grid grid-cols-5 h-16 items-center">
+        <div className="grid grid-cols-5 h-16 items-center px-2">
           {MAIN_TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = pathname === tab.href;
@@ -56,15 +56,22 @@ export function MobileNav() {
                 key={tab.href}
                 href={tab.href}
                 className={clsx(
-                  "flex flex-col items-center justify-center h-full min-h-[44px] text-xs font-medium transition-colors",
+                  "flex flex-col items-center justify-center h-full min-h-[44px] transition-all rounded-xl",
                   isActive
-                    ? "text-emerald-700 dark:text-emerald-400 font-bold"
-                    : "text-slate-600 dark:text-slate-400"
+                    ? "text-purple-700 dark:text-purple-400 font-bold"
+                    : "text-slate-500 hover:text-slate-900 dark:text-slate-400"
                 )}
                 aria-current={isActive ? "page" : undefined}
               >
-                <Icon className="w-5 h-5 mb-1" aria-hidden="true" />
-                <span className="truncate text-[11px]">{tab.label}</span>
+                <div
+                  className={clsx(
+                    "p-1 rounded-lg transition-transform",
+                    isActive && "scale-110 bg-purple-500/10 text-purple-600 dark:text-purple-400"
+                  )}
+                >
+                  <Icon className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <span className="truncate text-[10px] mt-0.5">{tab.label}</span>
               </Link>
             );
           })}
@@ -72,16 +79,18 @@ export function MobileNav() {
           <button
             type="button"
             onClick={() => setDrawerOpen(!drawerOpen)}
-            className="flex flex-col items-center justify-center h-full min-h-[44px] text-xs font-medium text-slate-600 dark:text-slate-400"
+            className="flex flex-col items-center justify-center h-full min-h-[44px] text-slate-500 hover:text-slate-900 dark:text-slate-400 transition-colors"
             aria-label="Open more navigation options"
             aria-expanded={drawerOpen}
           >
-            {drawerOpen ? (
-              <X className="w-5 h-5 mb-1 text-slate-900 dark:text-white" aria-hidden="true" />
-            ) : (
-              <Menu className="w-5 h-5 mb-1" aria-hidden="true" />
-            )}
-            <span className="text-[11px]">More</span>
+            <div className="p-1 rounded-lg">
+              {drawerOpen ? (
+                <X className="w-5 h-5 text-slate-900 dark:text-white" aria-hidden="true" />
+              ) : (
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              )}
+            </div>
+            <span className="text-[10px] mt-0.5">More</span>
           </button>
         </div>
       </nav>

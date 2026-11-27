@@ -18,16 +18,16 @@ export default function IndoorLabPage() {
       <div className="flex-1 flex max-w-7xl mx-auto w-full">
         <Sidebar />
 
-        <main id="main-content" className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
-          <div className="space-y-1">
+        <main id="main-content" className="flex-1 p-4 sm:p-6 lg:p-8 space-y-7">
+          <div className="space-y-2 pb-2 border-b border-slate-200/60 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <span className="text-xs uppercase font-extrabold tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              <span className="text-xs uppercase font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-800 dark:text-purple-300 border border-purple-500/20">
                 Indoor Air Quality Lab
               </span>
               <span className="text-xs text-slate-500">Heuristic Risk Scoring</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              <Home className="w-6 h-6 text-emerald-600" aria-hidden="true" />
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center gap-2.5 tracking-tight">
+              <Home className="w-6 h-6 text-purple-600" aria-hidden="true" />
               <span>Make Your Home a Cleaner-Air Zone</span>
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
@@ -40,11 +40,13 @@ export default function IndoorLabPage() {
           <RoomAssessment />
 
           {/* Educational Modules: Cooking, Ventilation, Dust, Filtration */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
             {/* Module 1: Cooking & Combustion */}
-            <Card className="space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                <Flame className="w-5 h-5 text-rose-500" />
+            <Card className="space-y-3.5 border-slate-200/80 hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-2.5 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                <div className="p-1.5 rounded-lg bg-rose-500/10 text-rose-500">
+                  <Flame className="w-5 h-5" />
+                </div>
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                   Cooking & Combustion Control
                 </h3>
@@ -57,9 +59,11 @@ export default function IndoorLabPage() {
             </Card>
 
             {/* Module 2: True HEPA Filtration Guidelines */}
-            <Card className="space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                <Filter className="w-5 h-5 text-emerald-600" />
+            <Card className="space-y-3.5 border-slate-200/80 hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-2.5 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-600">
+                  <Filter className="w-5 h-5" />
+                </div>
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                   HEPA Filter Sizing & Maintenance
                 </h3>
@@ -72,9 +76,11 @@ export default function IndoorLabPage() {
             </Card>
 
             {/* Module 3: Ventilation Timing */}
-            <Card className="space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                <Wind className="w-5 h-5 text-teal-600" />
+            <Card className="space-y-3.5 border-slate-200/80 hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-2.5 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                <div className="p-1.5 rounded-lg bg-teal-500/10 text-teal-600">
+                  <Wind className="w-5 h-5" />
+                </div>
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                   Smart Ventilation Timing
                 </h3>
@@ -87,9 +93,11 @@ export default function IndoorLabPage() {
             </Card>
 
             {/* Module 4: Dust Cleaning Techniques */}
-            <Card className="space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                <Droplets className="w-5 h-5 text-blue-500" />
+            <Card className="space-y-3.5 border-slate-200/80 hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-2.5 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                <div className="p-1.5 rounded-lg bg-sky-500/10 text-sky-500">
+                  <Droplets className="w-5 h-5" />
+                </div>
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                   Microfiber Damp Mopping
                 </h3>

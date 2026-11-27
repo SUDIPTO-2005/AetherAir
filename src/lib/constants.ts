@@ -11,9 +11,9 @@ export const US_AQI_CATEGORIES: Record<AQICategory, AQICategoryInfo> = {
     min: 0,
     max: 50,
     color: "#10B981", // Emerald 500
-    badgeBg: "bg-emerald-50 dark:bg-emerald-950/40",
-    badgeText: "text-emerald-700 dark:text-emerald-300",
-    borderClass: "border-emerald-200 dark:border-emerald-800",
+    badgeBg: "bg-purple-50 dark:bg-purple-950/40",
+    badgeText: "text-purple-700 dark:text-purple-300",
+    borderClass: "border-purple-200 dark:border-purple-800",
     summary: "Air quality is satisfactory and poses little or no health risk.",
     healthImplications:
       "Air quality is considered satisfactory, and air pollution poses little or no risk.",
@@ -174,7 +174,7 @@ export const ALLOWED_API_HOSTS = [
  * Medical Disclaimer as required by specification
  */
 export const MEDICAL_DISCLAIMER =
-  "AirAware provides environmental information and general wellness guidance. It is not a medical device and does not replace professional medical advice. Follow local public-health guidance.";
+  "AetherAir provides environmental information and general wellness guidance. It is not a medical device and does not replace professional medical advice. Follow local public-health guidance.";
 
 /**
  * Default location fallback used when user has not configured GPS or saved preferences.

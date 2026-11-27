@@ -19,7 +19,7 @@ export function AssessmentControls({ data, setData }: AssessmentControlsProps) {
     <Card className="lg:col-span-7 space-y-4">
       <div className="pb-3 border-b border-slate-100 dark:border-slate-800">
         <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Home className="w-5 h-5 text-emerald-600" aria-hidden="true" />
+          <Home className="w-5 h-5 text-purple-600" aria-hidden="true" />
           <span>Interactive Home Air Assessment</span>
         </h3>
         <p className="text-xs text-slate-500 mt-0.5">

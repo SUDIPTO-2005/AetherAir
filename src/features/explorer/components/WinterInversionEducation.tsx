@@ -6,8 +6,8 @@ import { Snowflake } from "lucide-react";
  */
 export function WinterInversionEducation() {
   return (
-    <Card className="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white p-6 rounded-2xl border-0 shadow-lg space-y-4">
-      <div className="flex items-center gap-2 text-emerald-400">
+    <Card className="bg-gradient-to-r from-slate-900 via-purple-950 to-slate-900 text-white p-6 rounded-2xl border-0 shadow-lg space-y-4">
+      <div className="flex items-center gap-2 text-purple-400">
         <Snowflake className="w-6 h-6" aria-hidden="true" />
         <h2 className="text-lg font-bold">
           Why Winter Pollution Becomes Worse: Temperature Inversions
@@ -21,7 +21,7 @@ export function WinterInversionEducation() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-2">
         <div className="p-3.5 rounded-xl bg-white/10 border border-white/10 space-y-1">
-          <strong className="block text-emerald-300">1. Thermal Inversion Lid</strong>
+          <strong className="block text-purple-300">1. Thermal Inversion Lid</strong>
           <p className="text-slate-300">
             On clear winter nights, the ground rapidly loses heat, chilling the surface air layer
             while the air aloft remains warmer. This warm layer acts like a physical lid, trapping

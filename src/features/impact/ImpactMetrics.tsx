@@ -62,7 +62,7 @@ export function ImpactMetrics({ actions }: ImpactMetricsProps) {
                     return (
                       <div className="bg-slate-900 text-white p-2.5 rounded-lg text-xs space-y-1 shadow-lg">
                         <div className="font-bold">{payload[0]?.payload.day}</div>
-                        <div className="text-emerald-400">Your Savings: {payload[0]?.value} kg</div>
+                        <div className="text-purple-400">Your Savings: {payload[0]?.value} kg</div>
                         <div className="text-slate-300">City Avg: {payload[1]?.value} kg</div>
                       </div>
                     );
@@ -87,7 +87,7 @@ export function ImpactMetrics({ actions }: ImpactMetricsProps) {
         </div>
 
         <div className="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl text-xs text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60 flex items-start gap-2">
-          <Info className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <Info className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" aria-hidden="true" />
           <p className="leading-relaxed">{impact.disclaimer}</p>
         </div>
       </Card>

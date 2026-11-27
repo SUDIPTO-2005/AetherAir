@@ -12,50 +12,61 @@ interface ImpactStatCardsProps {
 export function ImpactStatCards({ impact }: ImpactStatCardsProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <Card className="p-4 bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900/60 flex items-center gap-3">
-        <div className="p-3 rounded-xl bg-emerald-600 text-white shrink-0">
-          <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
+      <Card className="p-5 bg-purple-500/5 dark:bg-purple-950/30 border-purple-500/25 flex items-center gap-4 hover:shadow-md transition-shadow">
+        <div className="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-purple-600/20">
+          <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
         </div>
         <div>
-          <span className="text-xs text-slate-500 block">Actions Logged</span>
-          <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
+          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">
+            Actions Logged
+          </span>
+          <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
             {impact.totalCompleted}
           </span>
         </div>
       </Card>
 
-      <Card className="p-4 bg-teal-50/60 dark:bg-teal-950/30 border-teal-200 dark:border-teal-900/60 flex items-center gap-3">
-        <div className="p-3 rounded-xl bg-teal-600 text-white shrink-0">
-          <Wind className="w-5 h-5" aria-hidden="true" />
+      <Card className="p-5 bg-teal-500/5 dark:bg-teal-950/30 border-teal-500/25 flex items-center gap-4 hover:shadow-md transition-shadow">
+        <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-teal-600/20">
+          <Wind className="w-6 h-6" aria-hidden="true" />
         </div>
         <div>
-          <span className="text-xs text-slate-500 block">Avoided Emissions</span>
-          <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
-            {impact.totalEmissionsSavedKg} <span className="text-xs font-normal">kg CO2e</span>
+          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">
+            Avoided Emissions
+          </span>
+          <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
+            {impact.totalEmissionsSavedKg}{" "}
+            <span className="text-xs font-semibold text-slate-500">kg CO2e</span>
           </span>
         </div>
       </Card>
 
-      <Card className="p-4 bg-blue-50/60 dark:bg-blue-950/30 border-blue-200 dark:border-blue-900/60 flex items-center gap-3">
-        <div className="p-3 rounded-xl bg-blue-600 text-white shrink-0">
-          <Award className="w-5 h-5" aria-hidden="true" />
+      <Card className="p-5 bg-sky-500/5 dark:bg-sky-950/30 border-sky-500/25 flex items-center gap-4 hover:shadow-md transition-shadow">
+        <div className="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-sky-600/20">
+          <Award className="w-6 h-6" aria-hidden="true" />
         </div>
         <div>
-          <span className="text-xs text-slate-500 block">Avoided PM2.5</span>
-          <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
-            {impact.totalPmAvoidedGrams} <span className="text-xs font-normal">grams</span>
+          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">
+            Avoided PM2.5
+          </span>
+          <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
+            {impact.totalPmAvoidedGrams}{" "}
+            <span className="text-xs font-semibold text-slate-500">grams</span>
           </span>
         </div>
       </Card>
 
-      <Card className="p-4 bg-amber-50/60 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900/60 flex items-center gap-3">
-        <div className="p-3 rounded-xl bg-amber-600 text-white shrink-0">
-          <Flame className="w-5 h-5" aria-hidden="true" />
+      <Card className="p-5 bg-amber-500/5 dark:bg-amber-950/30 border-amber-500/25 flex items-center gap-4 hover:shadow-md transition-shadow">
+        <div className="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-600/20">
+          <Flame className="w-6 h-6" aria-hidden="true" />
         </div>
         <div>
-          <span className="text-xs text-slate-500 block">Active Days Streak</span>
-          <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
-            {impact.streakDays || 1} <span className="text-xs font-normal">days</span>
+          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">
+            Active Days Streak
+          </span>
+          <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
+            {impact.streakDays || 1}{" "}
+            <span className="text-xs font-semibold text-slate-500">days</span>
           </span>
         </div>
       </Card>

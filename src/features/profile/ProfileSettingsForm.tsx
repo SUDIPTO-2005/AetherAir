@@ -46,7 +46,7 @@ export function ProfileSettingsForm({
           </Button>
 
           {saveSuccess && (
-            <span className="text-xs text-emerald-600 font-semibold flex items-center gap-1">
+            <span className="text-xs text-purple-600 font-semibold flex items-center gap-1">
               <CheckCircle2 className="w-4 h-4" />
               <span>Saved locally!</span>
             </span>

@@ -17,7 +17,7 @@ export function useChatSession({ airQuality, profile }: UseChatSessionOptions) {
     {
       id: "initial",
       sender: "ai",
-      text: `Hello! I am AirAware AI, your environmental wellness advisor. Today in ${airQuality.location.name}, the ambient AQI is ${airQuality.aqi} (${airQuality.category.toUpperCase()}). How can I help protect your family or optimize your routine today?`,
+      text: `Hello! I am AetherAir AI, your environmental wellness advisor. Today in ${airQuality.location.name}, the ambient AQI is ${airQuality.aqi} (${airQuality.category.toUpperCase()}). How can I help protect your family or optimize your routine today?`,
       isFallback: true,
       timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     },

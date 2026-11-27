@@ -1,4 +1,4 @@
-# AirAware: Breathe Smarter, Live Safer
+# AetherAir: Breathe Smarter, Live Safer
 
 > **Prompt Wars Challenge 6: Urban Air Quality Assistant**  
 > _"Your personal guide to cleaner air, healthier routines, and smarter daily decisions."_
@@ -6,10 +6,10 @@
 [![Next.js 15](https://img.shields.io/badge/Next.js-15.2+-black?style=flat&logo=next.js)](https://nextjs.org/)
 [![TypeScript 5.7](https://img.shields.io/badge/TypeScript-5.7-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS 3.4](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=flat&logo=tailwind-css)](https://tailwindcss.com/)
-[![Vitest Tests](https://img.shields.io/badge/Tests-Vitest%20Passed-emerald?style=flat&logo=vitest)](https://vitest.dev/)
+[![Vitest Tests](https://img.shields.io/badge/Tests-Vitest%20Passed-purple?style=flat&logo=vitest)](https://vitest.dev/)
 [![Accessibility WCAG 2.2 AA](https://img.shields.io/badge/a11y-WCAG%202.2%20AA%20Compliant-green)](https://www.w3.org/WAI/standards-guidelines/wcag/)
 
-AirAware is a production-grade, GenAI-powered environmental health platform designed to help families and urban communities navigate severe winter smog, thermal inversions, and toxic particulate pollution. It suggests low-emission daily routines, indoor air quality hacks, and sustainable alternatives tailored to their location and lifestyle, while clearly explaining the direct scientific impact of their choices.
+AetherAir is a production-grade, GenAI-powered environmental health platform designed to help families and urban communities navigate severe winter smog, thermal inversions, and toxic particulate pollution. It suggests low-emission daily routines, indoor air quality hacks, and sustainable alternatives tailored to their location and lifestyle, while clearly explaining the direct scientific impact of their choices.
 
 ---
 
@@ -24,9 +24,9 @@ Rapid urbanization combined with seasonal winter meteorological stagnation (ther
 - **Confusing Indexes:** Navigating raw AQI numbers without actionable, grounded health guidance.
 - **Disconnected Sustainability:** Wanting to help curb emissions but not knowing which micro-habits measurably reduce neighborhood particulate loads.
 
-### The AirAware Solution
+### The AetherAir Solution
 
-AirAware translates live atmospheric data into structured, evidence-grounded action plans:
+AetherAir translates live atmospheric data into structured, evidence-grounded action plans:
 
 1. **Real-time Urban Intelligence:** Street-level $\text{PM}_{2.5}$, $\text{PM}_{10}$, $\text{NO}_2$, ozone, and winter thermal inversion detection.
 2. **Personalized Clean-Air Advisor:** Context-aware GenAI assistant with structured evidence citing EPA, WHO, and peer-reviewed research.
@@ -43,7 +43,7 @@ AirAware translates live atmospheric data into structured, evidence-grounded act
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│  AirAware 🌿   [📍 New Delhi, India]   (Live Data)   [Ask AI] [Settings] │
+│  AetherAir 🌿   [📍 New Delhi, India]   (Live Data)   [Ask AI] [Settings] │
 ├────────────────────────────────────────────────────────────────────────┤
 │                                                                        │
 │  ⚠️ WINTER SMOG & INVERSION ADVISORY DETECTED                          │
@@ -85,7 +85,7 @@ AirAware translates live atmospheric data into structured, evidence-grounded act
 
 ## 4. API Sources & Integrations
 
-AirAware integrates with high-reliability, open atmospheric data services without requiring paid external API keys:
+AetherAir integrates with high-reliability, open atmospheric data services without requiring paid external API keys:
 
 | Service                        | Endpoint                                                | Description                                                                                        |
 | ------------------------------ | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -103,7 +103,7 @@ AirAware integrates with high-reliability, open atmospheric data services withou
 
 ## 5. Data Transparency & Calculation Methodologies
 
-AirAware adheres to strict environmental data transparency principles:
+AetherAir adheres to strict environmental data transparency principles:
 
 ### Status Badges
 
@@ -125,7 +125,7 @@ AirAware adheres to strict environmental data transparency principles:
 
 - **Sensor Grid Resolution:** Open-Meteo atmospheric data relies on atmospheric reanalysis models coupled with regional ground observation stations. Local hyper-local microclimates (such as narrow street canyons or proximity to idling diesel trucks) may differ from regional grid predictions.
 - **Indoor Estimation:** Indoor air quality scores are heuristic engineering estimates based on user-provided room dimensions, air cleaner specifications, and ventilation habits; they do not replace calibrated physical indoor laser particle counters.
-- **Health Disclaimer:** AirAware is designed for environmental awareness and general wellness guidance only. It is **not a certified medical device** and does not provide clinical diagnosis or prescription advice. Users with respiratory conditions (such as asthma or COPD) should always consult healthcare professionals and adhere to local municipal health directives.
+- **Health Disclaimer:** AetherAir is designed for environmental awareness and general wellness guidance only. It is **not a certified medical device** and does not provide clinical diagnosis or prescription advice. Users with respiratory conditions (such as asthma or COPD) should always consult healthcare professionals and adhere to local municipal health directives.
 
 ---
 
@@ -159,7 +159,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 
 ## 8. Deployment (Vercel)
 
-AirAware is optimized for zero-configuration, production deployment on **Vercel**.
+AetherAir is optimized for zero-configuration, production deployment on **Vercel**.
 
 ### Option A: Deploy via Vercel CLI
 

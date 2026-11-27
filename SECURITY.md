@@ -1,8 +1,8 @@
-# Security Architecture & Threat Model: AirAware
+# Security Architecture & Threat Model: AetherAir
 
 ## 1. Threat Model
 
-AirAware implements defensive controls aligned with OWASP Top 10 for Web Applications and LLM Security Guidelines.
+AetherAir implements defensive controls aligned with OWASP Top 10 for Web Applications and LLM Security Guidelines.
 
 ### Assets Protected
 
@@ -13,7 +13,7 @@ AirAware implements defensive controls aligned with OWASP Top 10 for Web Applica
 
 ### Threats & Specific Mitigations
 
-| Threat Vector                           | Severity | AirAware Mitigation Strategy                                                                                                                                                                                                                                                                            |
+| Threat Vector                           | Severity | AetherAir Mitigation Strategy                                                                                                                                                                                                                                                                           |
 | --------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **API Key Leakage**                     | Critical | Keys are read exclusively through `src/server/env.ts` on server-side. Zero API keys are bundled into client Next.js static assets. Verified via build grep.                                                                                                                                             |
 | **Server-Side Request Forgery (SSRF)**  | Critical | `assertSafeUrl` restricts server fetches strictly to a hardcoded allowlist: `air-quality-api.open-meteo.com`, `api.open-meteo.com`, and `geocoding-api.open-meteo.com`.                                                                                                                                 |

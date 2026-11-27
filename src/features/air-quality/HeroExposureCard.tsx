@@ -10,19 +10,19 @@ export function HeroExposureCard() {
   return (
     <div className="space-y-2">
       <div className="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700 text-xs space-y-2">
-        <div className="flex items-center justify-between font-semibold text-emerald-300">
+        <div className="flex items-center justify-between font-semibold text-purple-300">
           <span>Estimated Exposure Reduction:</span>
           <span>60% – 85% PM2.5 Reduction</span>
         </div>
         <div className="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
-          <div className="bg-emerald-400 h-full w-[75%] rounded-full" />
+          <div className="bg-purple-400 h-full w-[75%] rounded-full" />
         </div>
         <div className="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
           <span>Estimated impact: based on assumptions.</span>
           <button
             type="button"
             onClick={() => setShowCalculation(!showCalculation)}
-            className="text-emerald-400 hover:text-emerald-300 font-medium inline-flex items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 rounded px-1"
+            className="text-purple-400 hover:text-purple-300 font-medium inline-flex items-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-400 rounded px-1"
             aria-expanded={showCalculation}
             aria-controls="hero-exposure-disclosure"
           >
@@ -41,8 +41,8 @@ export function HeroExposureCard() {
           id="hero-exposure-disclosure"
           className="p-3.5 rounded-xl bg-slate-950/90 border border-slate-700 text-slate-300 text-xs space-y-2 animate-in fade-in duration-200"
         >
-          <div className="font-semibold text-emerald-300 flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="font-semibold text-purple-300 flex items-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-purple-400" />
             <span>Calculation Methodology & Assumptions</span>
           </div>
           <p className="text-[11px] leading-relaxed text-slate-300">
