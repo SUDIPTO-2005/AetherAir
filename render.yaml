@@ -4,15 +4,10 @@ services:
     runtime: node
     plan: free
     region: oregon
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm run start
     envVars:
       - key: NODE_ENV
         value: production
       - key: AI_PROVIDER
         value: demo
-      # Optional: Add external API keys if you wish to use live LLMs
-      # - key: AI_API_KEY
-      #   sync: false
-      # - key: AI_MODEL
-      #   value: gemini-1.5-flash
