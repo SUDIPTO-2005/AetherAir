@@ -2,10 +2,32 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getAiAdvisorResponse } from "@/server/ai-provider";
 import { checkRateLimit } from "@/server/rate-limiter";
+import { getFallbackDemoData } from "@/server/demo-data";
 import { AirQualitySnapshot, UserLifestyleProfile } from "@/lib/types";
 import { logger } from "@/lib/logger";
 
 const MAX_BODY_BYTES = 50 * 1024; // 50 KB
+
+/**
+ * Minimal Zod schema for validating an incoming AirQualitySnapshot shape.
+ * Full runtime validation protects against malformed client payloads.
+ */
+const AirQualityPayloadSchema = z.object({
+  aqi: z.number(),
+  category: z.string(),
+  standard: z.string(),
+  pollutants: z.record(z.string(), z.unknown()),
+  weather: z.record(z.string(), z.unknown()),
+  hourly: z.array(z.unknown()).default([]),
+  location: z.object({
+    name: z.string(),
+    latitude: z.number(),
+    longitude: z.number(),
+  }),
+  dataSource: z.string().default("demo"),
+  updatedAt: z.string().default(new Date().toISOString()),
+  isWinterSmogActive: z.boolean().default(false),
+});
 
 const ChatPayloadSchema = z
   .object({
@@ -14,6 +36,21 @@ const ChatPayloadSchema = z
     profile: z.record(z.string(), z.unknown()).optional(),
   })
   .strict();
+
+/**
+ * Safely parses the client-supplied airQuality payload with Zod validation.
+ * Returns a validated AirQualitySnapshot or a clearly-labeled demo fallback.
+ */
+function parseAirQualityPayload(raw: Record<string, unknown> | undefined): AirQualitySnapshot {
+  if (!raw) return getFallbackDemoData();
+
+  const result = AirQualityPayloadSchema.safeParse(raw);
+  if (result.success) {
+    return result.data as unknown as AirQualitySnapshot;
+  }
+
+  return getFallbackDemoData();
+}
 
 export async function POST(request: NextRequest) {
   const clientIp = request.headers.get("x-forwarded-for") || "local_client";
@@ -53,37 +90,7 @@ export async function POST(request: NextRequest) {
   try {
     const { message, airQuality, profile } = parsed.data;
 
-    // Safety fallback if airQuality snapshot is missing or malformed
-    const safeAQ: AirQualitySnapshot =
-      airQuality && typeof airQuality["aqi"] === "number"
-        ? (airQuality as unknown as AirQualitySnapshot)
-        : {
-            aqi: 120,
-            category: "sensitive",
-            standard: "US_AQI",
-            pollutants: {
-              pm2_5: {
-                value: 43,
-                unit: "µg/m³",
-                label: "PM2.5",
-                safeLimit: 15,
-                status: "moderate",
-              },
-              pm10: { value: 75, unit: "µg/m³", label: "PM10", safeLimit: 45, status: "moderate" },
-            },
-            weather: {
-              temperature: 18,
-              humidity: 55,
-              windSpeed: 8,
-              weatherCode: 1,
-              conditionText: "Mild",
-            },
-            hourly: [],
-            location: { name: "Current City", latitude: 0, longitude: 0 },
-            dataSource: "demo",
-            updatedAt: new Date().toISOString(),
-            isWinterSmogActive: false,
-          };
+    const safeAQ = parseAirQualityPayload(airQuality);
 
     const response = await getAiAdvisorResponse({
       userQuestion: message,

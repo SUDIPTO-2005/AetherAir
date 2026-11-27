@@ -64,9 +64,9 @@ export const TrackedActionsListSchema = z.object({
   items: z.array(TrackedActionItemSchema).default([]),
 });
 
-const PROFILE_KEY = "airaware_user_profile_v1";
-const PREFS_KEY = "airaware_preferences_v1";
-const ACTIONS_KEY = "airaware_tracked_actions_v1";
+const PROFILE_KEY = "aetherair_user_profile_v1";
+const PREFS_KEY = "aetherair_preferences_v1";
+const ACTIONS_KEY = "aetherair_tracked_actions_v1";
 
 export const DEFAULT_PROFILE: UserLifestyleProfile = {
   locationName: "New Delhi",

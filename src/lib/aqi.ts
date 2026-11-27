@@ -1,4 +1,9 @@
-import { EPA_PM25_BREAKPOINTS, EPA_PM10_BREAKPOINTS, US_AQI_CATEGORIES } from "./constants";
+import {
+  EPA_PM25_BREAKPOINTS,
+  EPA_PM10_BREAKPOINTS,
+  US_AQI_CATEGORIES,
+  WINTER_SMOG_THRESHOLDS,
+} from "./constants";
 import { AQICategory, AQICategoryInfo, AQIStandard } from "./types";
 
 /**
@@ -113,7 +118,8 @@ export function getAQICategoryInfo(aqi: number, standard: AQIStandard = "US_AQI"
 }
 
 /**
- * Determines meteorological stagnation and inversion conditions.
+ * Determines meteorological stagnation and inversion conditions
+ * using thresholds from WINTER_SMOG_THRESHOLDS constants.
  */
 function checkStagnation(
   windSpeedKmH: number,
@@ -126,9 +132,11 @@ function checkStagnation(
   isElevated: boolean;
 } {
   return {
-    isStagnant: windSpeedKmH <= 12,
-    isCold: temperatureC <= 16,
-    isElevated: aqi >= 130 || pm25 >= 55,
+    isStagnant: windSpeedKmH <= WINTER_SMOG_THRESHOLDS.maxWindSpeedKmH,
+    isCold: temperatureC <= WINTER_SMOG_THRESHOLDS.maxTemperatureC,
+    isElevated:
+      aqi >= WINTER_SMOG_THRESHOLDS.aqiMinThreshold ||
+      pm25 >= WINTER_SMOG_THRESHOLDS.pm25MinThreshold,
   };
 }
 

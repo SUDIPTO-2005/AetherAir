@@ -10,7 +10,7 @@ export const US_AQI_CATEGORIES: Record<AQICategory, AQICategoryInfo> = {
     label: "Good",
     min: 0,
     max: 50,
-    color: "#10B981", // Emerald 500
+    color: "#10B981", // Green 500 (safe/good indicator)
     badgeBg: "bg-purple-50 dark:bg-purple-950/40",
     badgeText: "text-purple-700 dark:text-purple-300",
     borderClass: "border-purple-200 dark:border-purple-800",

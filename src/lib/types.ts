@@ -4,25 +4,25 @@ export type AQICategory =
   "good" | "moderate" | "sensitive" | "unhealthy" | "very_unhealthy" | "hazardous";
 
 export interface AQICategoryInfo {
-  key: AQICategory;
-  label: string;
-  min: number;
-  max: number;
-  color: string;
-  badgeBg: string;
-  badgeText: string;
-  borderClass: string;
-  summary: string;
-  healthImplications: string;
+  readonly key: AQICategory;
+  readonly label: string;
+  readonly min: number;
+  readonly max: number;
+  readonly color: string;
+  readonly badgeBg: string;
+  readonly badgeText: string;
+  readonly borderClass: string;
+  readonly summary: string;
+  readonly healthImplications: string;
 }
 
 export interface PollutantDetail {
-  value: number;
-  unit: string;
-  label: string;
-  epaBreakpointIndex?: number;
-  safeLimit: number;
-  status: "good" | "moderate" | "unhealthy" | "severe";
+  readonly value: number;
+  readonly unit: string;
+  readonly label: string;
+  readonly epaBreakpointIndex?: number;
+  readonly safeLimit: number;
+  readonly status: "good" | "moderate" | "unhealthy" | "severe";
 }
 
 export interface WeatherCondition {
