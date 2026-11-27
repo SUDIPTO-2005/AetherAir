@@ -20,7 +20,7 @@ export function CommunityBoard() {
   const handleShare = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(
-        "I just joined the 7-Day Clean Commute Challenge on AetherAir to cut urban smog! Join the community: https://airaware.app"
+        "I just joined the 7-Day Clean Commute Challenge on AetherAir to cut urban smog! Join the community: https://aetherair.app"
       );
       setCopiedShare(true);
       setTimeout(() => setCopiedShare(false), 2500);

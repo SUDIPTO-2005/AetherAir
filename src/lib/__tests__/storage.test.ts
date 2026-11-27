@@ -31,7 +31,7 @@ describe("Storage & Zod Schema Validation", () => {
   });
 
   it("safely recovers and returns default profile if storage data is corrupt or tampered", () => {
-    localStorage.setItem("airaware_user_profile_v1", "corrupt-json-not-valid");
+    localStorage.setItem("aetherair_user_profile_v1", "corrupt-json-not-valid");
     const loaded = loadUserProfile();
     expect(loaded.locationName).toBe("New Delhi");
     expect(loaded.familySize).toBe(3);
@@ -73,8 +73,8 @@ describe("Storage & Zod Schema Validation", () => {
     saveUserPreferences(DEFAULT_PREFERENCES);
     clearAllSavedData();
 
-    expect(localStorage.getItem("airaware_user_profile_v1")).toBeNull();
-    expect(localStorage.getItem("airaware_preferences_v1")).toBeNull();
-    expect(localStorage.getItem("airaware_tracked_actions_v1")).toBeNull();
+    expect(localStorage.getItem("aetherair_user_profile_v1")).toBeNull();
+    expect(localStorage.getItem("aetherair_preferences_v1")).toBeNull();
+    expect(localStorage.getItem("aetherair_tracked_actions_v1")).toBeNull();
   });
 });
